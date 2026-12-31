@@ -52,7 +52,11 @@ end
 function M.install(version, destination, cache)
     local asset = M.asset(version)
     local cache_dir = cache or destination
-    file.mkdir(cache_dir)
+    if RUNTIME.osType == "windows" then
+        cmd.exec('mkdir "' .. cache_dir .. '"')
+    else
+        cmd.exec('mkdir -p "' .. cache_dir .. '"')
+    end
     local a, b = file.join_path(cache_dir, "sdk.aa"), file.join_path(cache_dir, "sdk.ab")
     local sum, archive = file.join_path(cache_dir, "sdk.sha256"), file.join_path(cache_dir, asset.archive_name)
     http.download_file({ url = asset.part_a, headers = { ["Accept"] = "application/octet-stream" } }, a)
