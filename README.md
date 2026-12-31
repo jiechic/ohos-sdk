@@ -27,10 +27,7 @@ OHOS_SDK_ROOT and PATH.
 Use:
 
     [tools]
-    ohos-sdk = "6.1.1.280"
-
-    [plugins]
-    ohos-sdk = "https://github.com/jiechic/ohos-sdk#dc29a47c339aaf375b841e45303ebaede2a36243"
+    "vfox:jiechic/ohos-sdk" = "6.1.1.280"
 
     mise ls-remote "vfox:jiechic/ohos-sdk"
     mise install
